@@ -30,3 +30,9 @@ npm run dev
 
 # Compiler l'application pour la production
 npm run build
+
+## Déploiement
+
+Le projet est configuré pour un hébergement SPA sur **Vercel** (`vercel.json` redirigeant les routes profondes vers `index.html`).
+
+- **Lien en ligne** :https://teranga-blog-ten.vercel.app
