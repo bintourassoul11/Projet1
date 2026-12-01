@@ -4,6 +4,7 @@ import { Link, NavLink, Outlet } from "react-router";
 export default function LayoutPrincipal() {
   // On retient l'article entier : la page Favoris peut ainsi afficher les titres
   const [favoris, setFavoris] = useState([]);
+  const [utilisateur, setUtilisateur] = useState(null);
 
   function basculerFavori(article) {
     const dejaFavori = favoris.some((favori) => favori.id === article.id);
@@ -12,6 +13,14 @@ export default function LayoutPrincipal() {
     } else {
       setFavoris([...favoris, article]);
     }
+  }
+
+  function seConnecter(nom) {
+    setUtilisateur({ nom });
+  }
+
+  function seDeconnecter() {
+    setUtilisateur(null);
   }
 
   return (
@@ -31,11 +40,24 @@ export default function LayoutPrincipal() {
           <NavLink to="/articles">Articles</NavLink>
           <NavLink to="/auteurs">Auteurs</NavLink>
           <NavLink to="/favoris">Favoris ({favoris.length})</NavLink>
+          {utilisateur ? (
+            <NavLink to="/mon-espace">Mon espace</NavLink>
+          ) : (
+            <NavLink to="/connexion">Connexion</NavLink>
+          )}
         </div>
       </header>
 
       <main className="conteneur">
-        <Outlet context={{ favoris, basculerFavori }} />
+        <Outlet
+          context={{
+            favoris,
+            basculerFavori,
+            utilisateur,
+            seConnecter,
+            seDeconnecter,
+          }}
+        />
       </main>
     </div>
   );
